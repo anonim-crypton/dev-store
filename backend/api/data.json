@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "tools": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "language",
+      "version": null,
+      "icon": "python",
+      "platforms": {
+        "windows": {
+          "download_url": null,
+          "cli_command": "winget install --id Python.Python.3 -e"
+        },
+        "mac": {
+          "download_url": null,
+          "cli_command": "brew install python"
+        },
+        "linux": {
+          "download_url": null,
+          "cli_command": "sudo apt-get install python3"
+        }
+      }
+    }
+  ]
+}

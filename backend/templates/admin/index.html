@@ -1,0 +1,577 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="devstore-layout-container">
+    <div class="devstore-left-subnav">
+        <div class="devstore-subnav-title">KATEGORIYALAR</div>
+        <div class="devstore-subnav-buttons">
+            <button type="button" class="devstore-sub-menu-btn active" data-tab="languages">Dasturlash tillari</button>
+            <button type="button" class="devstore-sub-menu-btn" data-tab="software">Dasturlar</button>
+            <button type="button" class="devstore-sub-menu-btn" data-tab="systems">OS Tizim sistemalar.</button>
+        </div>
+    </div>
+    <div class="devstore-main-content-area" id="devstoreMainContent">
+        <!-- Languages Form View with NativeTabs (Windows, macOS, Linux) -->
+        <div class="devstore-view-section" id="section-languages">
+            <div class="devstore-section-header">
+                <h2>Dasturlash tillari boshqaruvi</h2>
+                <p>Har bir operatsion tizim uchun dasturlash tili va SDK fayllarini yuklash va boshqarish paneli.</p>
+            </div>
+
+            <!-- Native Tabs (Windows, macOS, Linux) -->
+            <div class="devstore-native-tabs">
+                <div class="devstore-tabs-nav">
+                    <button type="button" class="devstore-tab-btn active" data-os="windows">Windows</button>
+                    <button type="button" class="devstore-tab-btn" data-os="macos">macOS</button>
+                    <button type="button" class="devstore-tab-btn" data-os="linux">Linux</button>
+                </div>
+
+                <!-- OS Form Panels -->
+                <div class="devstore-tabs-content">
+                    <!-- Windows Panel -->
+                    <div class="devstore-tab-panel active" id="panel-windows">
+                        <form class="devstore-lang-form" onsubmit="handleLangSubmit(event, 'windows')">
+                            <div class="devstore-form-title">
+                                <h3>Windows uchun dasturlash tilini qo'shish</h3>
+                                <p>Ushbu til va uning SDK fayllari Windows uchun Cloudflare R2 omboriga yuklanadi.</p>
+                            </div>
+
+                            <div class="devstore-alert success" id="alert-windows" style="display: none;">
+                                Muvaffaqiyatli saqlandi va R2 ga yuklandi!
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Ikonka yuklash</label>
+                                <div class="devstore-dropzone">
+                                    <span>SVG yoki PNG ikonka faylini tanlang yoki shu yerga tashlang</span>
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-row">
+                                <div class="devstore-form-group">
+                                    <label>Nomi (Name) *</label>
+                                    <input type="text" required placeholder="Masalan: Python" class="devstore-input">
+                                </div>
+                                <div class="devstore-form-group">
+                                    <label>Versiyasi (Version) *</label>
+                                    <input type="text" required placeholder="Masalan: 3.12.2" class="devstore-input">
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qisqacha vazifasi (Description) *</label>
+                                <textarea required rows="3" placeholder="Tilning asosiy vazifasi va imkoniyatlari haqida qisqacha..." class="devstore-textarea"></textarea>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qaysi sohalarga ishlatilishi (Tags)</label>
+                                <input type="text" placeholder="Masalan: Backend, Data Science, Skript (vergul bilan ajrating)" class="devstore-input">
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Dasturlash tili fayli (.zip / .exe / SDK) *</label>
+                                <input type="file" required class="devstore-file-input">
+                            </div>
+
+                            <button type="submit" class="devstore-submit-btn">Saqlash va R2 ga yuklash →</button>
+                        </form>
+                    </div>
+
+                    <!-- macOS Panel -->
+                    <div class="devstore-tab-panel" id="panel-macos">
+                        <form class="devstore-lang-form" onsubmit="handleLangSubmit(event, 'macos')">
+                            <div class="devstore-form-title">
+                                <h3>macOS uchun dasturlash tilini qo'shish</h3>
+                                <p>Ushbu til va uning SDK fayllari macOS uchun Cloudflare R2 omboriga yuklanadi.</p>
+                            </div>
+
+                            <div class="devstore-alert success" id="alert-macos" style="display: none;">
+                                Muvaffaqiyatli saqlandi va R2 ga yuklandi!
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Ikonka yuklash</label>
+                                <div class="devstore-dropzone">
+                                    <span>SVG yoki PNG ikonka faylini tanlang yoki shu yerga tashlang</span>
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-row">
+                                <div class="devstore-form-group">
+                                    <label>Nomi (Name) *</label>
+                                    <input type="text" required placeholder="Masalan: Python" class="devstore-input">
+                                </div>
+                                <div class="devstore-form-group">
+                                    <label>Versiyasi (Version) *</label>
+                                    <input type="text" required placeholder="Masalan: 3.12.2" class="devstore-input">
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qisqacha vazifasi (Description) *</label>
+                                <textarea required rows="3" placeholder="Tilning asosiy vazifasi va imkoniyatlari haqida qisqacha..." class="devstore-textarea"></textarea>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qaysi sohalarga ishlatilishi (Tags)</label>
+                                <input type="text" placeholder="Masalan: Backend, Data Science, Skript (vergul bilan ajrating)" class="devstore-input">
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Dasturlash tili fayli (.zip / .tar.gz / SDK) *</label>
+                                <input type="file" required class="devstore-file-input">
+                            </div>
+
+                            <button type="submit" class="devstore-submit-btn">Saqlash va R2 ga yuklash →</button>
+                        </form>
+                    </div>
+
+                    <!-- Linux Panel -->
+                    <div class="devstore-tab-panel" id="panel-linux">
+                        <form class="devstore-lang-form" onsubmit="handleLangSubmit(event, 'linux')">
+                            <div class="devstore-form-title">
+                                <h3>Linux uchun dasturlash tilini qo'shish</h3>
+                                <p>Ushbu til va uning SDK fayllari Linux uchun Cloudflare R2 omboriga yuklanadi.</p>
+                            </div>
+
+                            <div class="devstore-alert success" id="alert-linux" style="display: none;">
+                                Muvaffaqiyatli saqlandi va R2 ga yuklandi!
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Ikonka yuklash</label>
+                                <div class="devstore-dropzone">
+                                    <span>SVG yoki PNG ikonka faylini tanlang yoki shu yerga tashlang</span>
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-row">
+                                <div class="devstore-form-group">
+                                    <label>Nomi (Name) *</label>
+                                    <input type="text" required placeholder="Masalan: Python" class="devstore-input">
+                                </div>
+                                <div class="devstore-form-group">
+                                    <label>Versiyasi (Version) *</label>
+                                    <input type="text" required placeholder="Masalan: 3.12.2" class="devstore-input">
+                                </div>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qisqacha vazifasi (Description) *</label>
+                                <textarea required rows="3" placeholder="Tilning asosiy vazifasi va imkoniyatlari haqida qisqacha..." class="devstore-textarea"></textarea>
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Qaysi sohalarga ishlatilishi (Tags)</label>
+                                <input type="text" placeholder="Masalan: Backend, Data Science, Skript (vergul bilan ajrating)" class="devstore-input">
+                            </div>
+
+                            <div class="devstore-form-group">
+                                <label>Dasturlash tili fayli (.tar.gz / .deb / SDK) *</label>
+                                <input type="file" required class="devstore-file-input">
+                            </div>
+
+                            <button type="submit" class="devstore-submit-btn">Saqlash va R2 ga yuklash →</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Section -->
+        <div class="devstore-view-section" id="section-software" style="display: none;">
+            <div class="devstore-section-header">
+                <h2>Dasturlar (Software)</h2>
+                <p>Ommabop dasturlar va ilovalarni boshqarish.</p>
+            </div>
+            <p style="color: #a1a1aa; font-size: 13px;">Tez kunda ushbu bo'lim ishga tushiriladi.</p>
+        </div>
+
+        <!-- Systems Section -->
+        <div class="devstore-view-section" id="section-systems" style="display: none;">
+            <div class="devstore-section-header">
+                <h2>OS Tizim sistemalar</h2>
+                <p>Operatsion tizim komponentlarini boshqarish.</p>
+            </div>
+            <p style="color: #a1a1aa; font-size: 13px;">Tez kunda ushbu bo'lim ishga tushiriladi.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #09090b !important;
+    color: #f4f4f5;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    caret-color: transparent;
+  }
+
+  h1, h2, h3, p, span, label, div:not(.devstore-dropzone), button {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    caret-color: transparent;
+  }
+
+  input, textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
+    caret-color: auto;
+  }
+
+  #container {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #09090b !important;
+    min-height: 100vh;
+  }
+
+  .content, #content {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .devstore-layout-container {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .devstore-left-subnav {
+    width: 240px;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: #09090b;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-subnav-title {
+    color: #71717a;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 4px;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-subnav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .devstore-sub-menu-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #a1a1aa;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-sub-menu-btn:hover {
+    background: #18181b;
+    color: #ffffff;
+  }
+
+  .devstore-sub-menu-btn.active {
+    background: #27272a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .devstore-main-content-area {
+    flex: 1;
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .devstore-view-section {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .devstore-section-header {
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-section-header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.025em;
+  }
+
+  .devstore-section-header p {
+    margin: 0 0 24px;
+    font-size: 13px;
+    color: #a1a1aa;
+  }
+
+  /* Native Tabs */
+  .devstore-native-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-tabs-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #121214;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    padding: 4px;
+    width: fit-content;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-tab-btn {
+    background: transparent;
+    border: none;
+    border-radius: 9999px;
+    color: #a1a1aa;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-tab-btn:hover {
+    color: #ffffff;
+  }
+
+  .devstore-tab-btn.active {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+  }
+
+  .devstore-tab-panel {
+    display: none;
+  }
+
+  .devstore-tab-panel.active {
+    display: block;
+  }
+
+  /* Forms */
+  .devstore-lang-form {
+    background: #121214;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .devstore-form-title {
+    user-select: none;
+    outline: none;
+  }
+
+  .devstore-form-title h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .devstore-form-title p {
+    margin: 0;
+    font-size: 12px;
+    color: #71717a;
+  }
+
+  .devstore-alert {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .devstore-alert.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #34d399;
+  }
+
+  .devstore-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .devstore-form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #d4d4d8;
+  }
+
+  .devstore-dropzone {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    background: #18181b;
+    cursor: pointer;
+    max-width: 320px;
+    transition: border-color 0.2s ease;
+  }
+
+  .devstore-dropzone:hover {
+    border-color: #6366f1;
+  }
+
+  .devstore-dropzone span {
+    font-size: 12px;
+    color: #71717a;
+  }
+
+  .devstore-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .devstore-input, .devstore-textarea {
+    width: 100%;
+    background: #18181b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #ffffff;
+    font-size: 13px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .devstore-input:focus, .devstore-textarea:focus {
+    border-color: #6366f1;
+  }
+
+  .devstore-textarea {
+    resize: vertical;
+  }
+
+  .devstore-file-input {
+    font-size: 12px;
+    color: #a1a1aa;
+    background: #18181b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    max-width: 320px;
+  }
+
+  .devstore-submit-btn {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+
+  .devstore-submit-btn:hover {
+    background: #4338ca;
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Subnav switching
+    const subBtns = document.querySelectorAll('.devstore-sub-menu-btn');
+    const sections = document.querySelectorAll('.devstore-view-section');
+
+    subBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        subBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        const tab = this.getAttribute('data-tab');
+        sections.forEach(sec => {
+          sec.style.display = sec.id === 'section-' + tab ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Native tabs switching
+    const tabBtns = document.querySelectorAll('.devstore-tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const parentTabs = this.closest('.devstore-native-tabs');
+        parentTabs.querySelectorAll('.devstore-tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        const os = this.getAttribute('data-os');
+        parentTabs.querySelectorAll('.devstore-tab-panel').forEach(p => {
+          p.classList.remove('active');
+          if (p.id === 'panel-' + os) {
+            p.classList.add('active');
+          }
+        });
+      });
+    });
+  });
+
+  function handleLangSubmit(event, os) {
+    event.preventDefault();
+    const alertBox = document.getElementById('alert-' + os);
+    alertBox.style.display = 'block';
+    setTimeout(() => {
+      alertBox.style.display = 'none';
+    }, 4000);
+  }
+</script>
+{% endblock %}

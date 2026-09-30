@@ -1,0 +1,196 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{% if form.errors %}{% translate "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+{% block bodyclass %}{{ block.super }} devstore-admin-login{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+{{ form.media }}
+<style>
+  body.devstore-admin-login {
+    min-height: 100vh;
+    background: #000;
+    color: #f5f5f5;
+  }
+
+  .devstore-admin-login #container {
+    min-height: 100vh;
+    background: transparent;
+  }
+
+  .devstore-admin-login #header {
+    display: none;
+  }
+
+  .devstore-admin-login #content {
+    box-sizing: border-box;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 32px 20px;
+  }
+
+  .devstore-login-card {
+    box-sizing: border-box;
+    width: min(100%, 400px);
+    padding: 32px;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    background: #121212;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 60%);
+  }
+
+  .devstore-login-brand {
+    margin: 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
+
+  .devstore-login-heading {
+    margin: 28px 0 6px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+  }
+
+  .devstore-login-description {
+    margin: 0 0 26px;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .devstore-login-field {
+    margin: 0 0 18px;
+  }
+
+  .devstore-login-field label {
+    display: block;
+    margin: 0 0 8px;
+    color: #f4f4f5;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .devstore-login-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    background: #000000;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  }
+
+  .devstore-login-field input::placeholder {
+    color: #a1a1aa;
+  }
+
+  .devstore-login-field input:focus {
+    border-color: #ffffff;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .devstore-login-submit {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 4px;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .devstore-login-submit:hover {
+    background: #e4e4e7;
+  }
+
+  .devstore-login-error {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border: 1px solid #7f1d1d;
+    border-radius: 6px;
+    background: #450a0a;
+    color: #fca5a5;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .devstore-login-error ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .devstore-login-field .errorlist {
+    margin: 6px 0 0;
+    color: #fca5a5;
+    font-size: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .devstore-login-card {
+      padding: 24px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="devstore-login-card">
+  <p class="devstore-login-brand">DEVSTORE</p>
+  <h1 class="devstore-login-heading">{% translate "Sign in" %}</h1>
+  <p class="devstore-login-description">{% translate "Enter your administrator credentials to continue." %}</p>
+
+  {% if form.errors %}
+    <div class="devstore-login-error" role="alert">
+      {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+      {% else %}
+        {% translate "Please correct the errors below." %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+    <div class="devstore-login-error" role="alert">
+      {% blocktranslate trimmed %}
+        You are authenticated as {{ username }}, but are not authorized to access this page.
+      {% endblocktranslate %}
+    </div>
+  {% endif %}
+
+  <form action="{{ app_path }}" method="post" id="login-form">
+    {% csrf_token %}
+    <div class="devstore-login-field">
+      {{ form.username.errors }}
+      {{ form.username.label_tag }}
+      {{ form.username }}
+    </div>
+    <div class="devstore-login-field">
+      {{ form.password.errors }}
+      {{ form.password.label_tag }}
+      {{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+    </div>
+    <button class="devstore-login-submit" type="submit">{% translate "Log in" %}</button>
+  </form>
+</main>
+{% endblock %}
