@@ -1,15 +1,26 @@
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+DEVSTORE_CATALOG_FILE = Path(
+    os.environ.get("DEVSTORE_CATALOG_FILE", BASE_DIR / "api" / "data.json")
+)
 
 
 
-SECRET_KEY = 'django-insecure-y)e&(jfrt4inm6u$zfifj)xznrb9kid8u@@*#!b@6^4h@w4n4^'
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-local-dev-key-change-in-production",
+)
 
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
+]
 
 
 
